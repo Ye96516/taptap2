@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://c5wby4asbxbpx"]
+
+[ext_resource type="Script" uid="uid://boqm81macsvdl" path="res://scenes/character_body_2d.gd" id="1_errlg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ij1v8"]
+radius = 108.0
+height = 368.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_errlg"]
+size = Vector2(2133.5, 49)
+
+[node name="Test" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+script = ExtResource("1_errlg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(0, -33)
+shape = SubResource("CapsuleShape2D_ij1v8")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(96, 102)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(892.75, 1059.5)
+shape = SubResource("RectangleShape2D_errlg")
